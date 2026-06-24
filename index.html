@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPay-Style Budget App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <h2>💰 Budget App</h2>
+      <nav>
+        <ul>
+          <li data-view="dashboard" class="active">Dashboard</li>
+          <li data-view="transactions">Transactions</li>
+          <li data-view="budget">Budgets</li>
+          <li data-view="pay">Pay</li>
+          <li data-view="settings">Settings</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main content loaded dynamically -->
+    <main id="content" class="main-content fade">
+      <h2>Loading...</h2>
+    </main>
+  </div>
+
+  <!-- UPI Payment Intent JS (optional improvement) -->
+  <script>
+    function launchUPIIntent(pa, pn, am, tn) {
+      const url = `upi://pay?pa=${pa}&pn=${encodeURIComponent(pn)}&am=${am}&tn=${encodeURIComponent(tn)}&cu=INR`;
+      window.location.href = url;
+    }
+  </script>
+
+  <!-- Chart.js for analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Main App Script -->
+  <script src="script.js"></script>
+</body>
+</html>
